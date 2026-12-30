@@ -2,7 +2,9 @@
 
 This is how the first box is built. Use it as a pattern and adapt it to your parts. Read [Safety](../SAFETY.md) first.
 
-![System in 3D](images/system-3d.png)
+![The reference box in 3D](images/box-3d.gif)
+
+Turn it yourself: [3D workshop](https://vineethkumar7.github.io/solar-one/), with every step under **Build** and every wire under **Wiring**.
 
 ## Parts
 

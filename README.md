@@ -2,13 +2,13 @@
 
 **Repair it. Expand it. Rebuild it with the parts you can find.**
 
-A ready-made power station is great until one part fails. In a long blackout you cannot know what will break, or which panel or battery you will be able to get. SolarOne is the other way: a small solar box built from standard parts, and an offline Android app that tells you whether a new part fits and shows you how to connect it.
+**[Open the 3D workshop](https://vineethkumar7.github.io/solar-one/)** · **[Download the Android app](https://github.com/VineethKumar7/solar-one/releases/latest/download/SolarOne.apk)** · **[Build guide](docs/build-guide.md)** · **[Parts list](docs/parts.md)**
 
-<!-- Photo of the finished box goes here: docs/images/box.jpg -->
+![The solar box in 3D, taken apart and put together again](docs/images/box-3d.gif)
 
-| Is it safe to connect? | How do I connect it? | How long will it last? |
-|---|---|---|
-| ![What fits my system](docs/images/what-fits.png) | ![Joining a second battery in 3D](docs/images/join-battery-3d.png) | ![Planning days without sun](docs/images/plan.png) |
+A ready-made power station is great until one part fails. This is the other way: a small solar box built from standard parts, so you can replace the one part that broke. It comes with a 3D workshop that shows every wire, and an offline Android app that tells you whether a new panel or battery fits and how to connect it.
+
+The box is real: one is built and in use. The pictures here are the 3D model and the app with demo values.
 
 ## The idea
 
@@ -16,6 +16,18 @@ A ready-made power station is great until one part fails. In a long blackout you
 2. **Plugs where it matters.** The panel and the inverter plug in. Swapping or adding a battery needs a spanner, fuses and a multimeter.
 3. **An app that knows the limits.** Type in the label of the panel or battery you found. You get *Fits*, *With care* or *Do not connect*, the reason, and every step in 3D.
 4. **No internet needed.** Checks, plans and pictures all work offline.
+
+## Try it in your browser
+
+![Energy flowing from the panel through the box to the inverter](docs/images/power-flow.gif)
+
+**[vineethkumar7.github.io/solar-one](https://vineethkumar7.github.io/solar-one/)** needs no install and works on a phone too.
+
+- **Explore:** tap a part to see what it does, or pull the box apart.
+- **Power:** set sun and loads. Switch on a 1000 W kettle and see which fuse blows.
+- **Build** and **Wiring:** ten steps and every wire, with its size, fuse and both ends.
+
+The power page is a calculation, not live data.
 
 ### Box or power station?
 
@@ -30,19 +42,28 @@ A ready-made power station is great until one part fails. In a long blackout you
 
 If you want something that just works out of the box, buy a power station. If you want something you can still fix when no shop is open, build this.
 
-## What the app does
+## The app
 
-- **Asks for your system** on first start: 12 or 24 V, LiFePO4 or lead, any charger, any panels, fuse and inverter.
-- **Connect:** checks new panels and batteries, with 3D pictures, a drawing, a parts list and steps.
+![Does it fit, how to connect it, how long it lasts](docs/images/app-connect.png)
+
+- **Connect:** type in the label of the panel or battery you found. You get *Fits*, *With care* or *Do not connect*, the reason, and every step in 3D.
 - **Plan:** choose your devices and days. It shows how long the battery lasts and what to leave off.
+
+![Live power, battery and history](docs/images/app-live.png)
+
 - **Now, Solar, Battery, History:** live values over Bluetooth, recorded on your phone.
+- **Your own system:** on first start it asks for your battery, charger, panels, fuse and inverter.
 - **Read only.** It never changes a setting on your devices.
 
-| Live | Your system in 3D | Setup check |
-|---|---|---|
-| ![Live values, demo data](docs/images/now.png) | ![System in 3D](docs/images/system-3d.png) | ![Setup summary](docs/images/setup-summary.png) |
-
 **Live values work with** Victron SmartSolar chargers (Instant readout) and ECO-WORTHY or JBD Bluetooth batteries. Checks, plans and pictures work with any brand.
+
+### Install
+
+1. Download [SolarOne.apk](https://github.com/VineethKumar7/solar-one/releases/latest/download/SolarOne.apk) on your phone (Android 8 or newer). Older 32-bit phones: see [all files](https://github.com/VineethKumar7/solar-one/releases/latest).
+2. Open it and allow your browser to install apps.
+3. No solar box yet? Tap **Try the demo**.
+
+It is not in the Play Store, so Android warns you about an unknown source. No account and no ads.
 
 ## Start here
 
@@ -54,17 +75,11 @@ If you want something that just works out of the box, buy a power station. If yo
 | stay safe | [Safety](SAFETY.md) |
 | build or change the app | [Development](docs/development.md) |
 
-```bash
-cd app
-flutter test
-flutter build apk --release --split-per-abi --target-platform android-arm64
-adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-```
-
 ## Status
 
 - One box is built and in use with one 405 W panel and one 100 Ah battery.
 - The app runs on a real phone with this box.
+- The fans and the bigger setup with several boxes in the 3D workshop are ideas, not built.
 - **Not yet tried on real hardware:** joining a second battery, a second panel, 24 V, lead batteries and PWM chargers. Those rules come from manuals and calculation, and have automatic tests.
 
 ## Privacy

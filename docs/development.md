@@ -10,7 +10,9 @@ flutter test
 flutter build apk --release --split-per-abi --target-platform android-arm64
 ```
 
-Release builds are signed with the debug key for now. A public release needs its own key.
+Release builds use the key in `app/android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; never in git). Without that file they are signed with the debug key. **Build public APKs from a fresh clone**, so nothing from `assets/private/` gets in.
+
+The website is the folder `site/`: plain HTML and three.js, no build step. Every push to `main` publishes it. Try it locally: `python3 -m http.server -d site`.
 
 ## Where things are
 

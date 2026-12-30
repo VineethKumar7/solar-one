@@ -4,6 +4,7 @@
 - Asks for your own system on first start: battery, charger, panels, fuse and inverter
 - 24 V, lead batteries, PWM and other MPPT chargers in checks and plans
 - 3D picture of your own system
+- First public download, and the [3D workshop](https://vineethkumar7.github.io/solar-one/) as a website
 
 ## 1.2.0 (2026-12-30)
 - Connect page: does a new panel or battery fit, with 3D, drawing and steps

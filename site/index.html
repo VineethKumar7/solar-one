@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SolarOne: build a small solar box in 3D</title>
+<meta name="description" content="A small DIY solar box in 3D: every part, every wire and fuse, and what happens under load.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101519'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f5c242'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="src/style.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="app">
+<header>
+  <div class="brand"><h1>SolarOne</h1><small>DIY solar box · 12 V · 100 Ah</small></div>
+  <nav aria-label="Modes">
+    <a href="#explore" data-mode="explore">Explore</a>
+    <a href="#power" data-mode="power">Power</a>
+    <a href="#build" data-mode="build">Build</a>
+    <a href="#wiring" data-mode="wiring">Wiring</a>
+    <a href="#expand" data-mode="expand">Expand</a>
+  </nav>
+  <div class="links"><a href="https://github.com/VineethKumar7/solar-one/releases/latest">Android app</a><a href="https://github.com/VineethKumar7/solar-one">GitHub</a></div>
+</header>
+<div class="main">
+  <div class="stage">
+    <canvas id="c" aria-label="Interactive 3D model of the solar battery box"></canvas>
+    <div id="labels"></div>
+    <div class="hint">drag · scroll · tap a part · F = full screen</div>
+    <div class="tools" id="tools">
+      <button id="tLid" aria-pressed="true">Lid open</button>
+      <button id="tWalls" aria-pressed="true">See-through</button>
+      <button id="tExplode" aria-pressed="false">Exploded</button>
+      <button id="tOut" aria-pressed="false">Panel + inverter</button>
+      <button id="tWireAll" aria-pressed="false" hidden>Show all wiring</button>
+      <button id="tLabels" aria-pressed="true">Labels</button>
+      <button id="tReset">Reset view</button>
+      <button id="tFull" aria-pressed="false" title="Full screen (F)">⛶ Full screen</button>
+    </div>
+  </div>
+  <aside class="side" id="side">
+    <!-- EXPLORE -->
+    <section class="pane" data-pane="explore">
+      <p class="lead">One small solar box, built from standard parts. If one part fails, you replace that part. Tap any part to see what it does.</p>
+      <div id="detail"></div>
+      <h2>Parts</h2>
+      <div class="legend"><span><i class="dot d-ok"></i>in the box</span><span><i class="dot d-todo"></i>optional, not fitted yet</span></div>
+      <div class="parts" id="parts"></div>
+      <p class="note">Sizes of the case and the plugs are measured or estimated from one box. Measure yours before you cut. Shop links: <a href="https://github.com/VineethKumar7/solar-one/blob/main/docs/parts.md">parts list</a>.</p>
+    </section>
+    <!-- POWER -->
+    <section class="pane" data-pane="power" hidden>
+      <p class="lead">Set the sun and the loads. The dots show where the energy goes. This is a calculation, not live data.</p>
+      <div class="presets" id="presets"></div>
+      <div class="gauge">
+        <div class="cell" aria-hidden="true"><i id="gCell"></i></div>
+        <div>
+          <div class="big" id="gSoc">70<small> %</small></div>
+          <div class="sub" id="gVolt">13.25 V · 896 Wh left</div>
+          <div class="sub" id="gEta">—</div>
+        </div>
+      </div>
+      <div class="ctl"><label for="sSoc">Battery charge</label><output id="oSoc"></output><input type="range" id="sSoc" min="0" max="100" value="70"></div>
+      <div class="ctl"><label for="sSun">Sun on the panel</label><output id="oSun"></output><input type="range" id="sSun" min="0" max="100" value="40"></div>
+      <div class="ctl"><label for="sAc">230 V load (inverter)</label><output id="oAc"></output><input type="range" id="sAc" min="0" max="1300" step="10" value="120"></div>
+      <div class="ctl"><label for="sUsb">USB socket</label><output id="oUsb"></output><input type="range" id="sUsb" min="0" max="108" value="20"></div>
+      <div class="ctl"><label for="sDc">12 V socket</label><output id="oDc"></output><input type="range" id="sDc" min="0" max="240" step="5" value="0"></div>
+      <div class="row"><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="sHot"> Box above 40 °C (fans run)</label></div>
+      <h2>Try other parts</h2>
+      <div class="ctl"><label>Charge controller</label><span></span><div class="seg" style="grid-column:1/-1" id="segCtrl"><button data-v="15" aria-pressed="true">75/15</button><button data-v="30" aria-pressed="false">100/30</button></div></div>
+      <div class="ctl"><label>Inverter fuse (stud B)</label><span></span><div class="seg" style="grid-column:1/-1" id="segFuse"><button data-v="50" aria-pressed="true">50 A</button><button data-v="150" aria-pressed="false">150 A</button></div></div>
+      <h2>Right now</h2>
+      <table class="flows" id="flows"></table>
+      <div class="alerts" id="alerts"></div>
+      <h2>Run a December day</h2>
+      <div class="row"><button class="btn primary" id="bDay">Play 24 h</button><span class="clock" id="clock">12:00</span><span class="sub">short winter day in Germany, peak = slider</span></div>
+    </section>
+    <!-- BUILD -->
+    <section class="pane" data-pane="build" hidden>
+      <p class="lead">The order to put it together. New parts glow orange.</p>
+      <div class="card" id="stepCard"></div>
+      <div class="row"><button class="btn" id="bPrev">Back</button><button class="btn primary" id="bNext">Next step</button><span class="sub" id="stepNo"></span></div>
+      <h2>All steps</h2>
+      <div class="steps" id="steps"></div>
+    </section>
+    <!-- WIRING -->
+    <section class="pane" data-pane="wiring" hidden>
+      <p class="lead">Every wire in the order to connect it: size, fuse and both ends. Tap a wire to see only that wire. Your ticks are saved in this browser.</p>
+      <div class="wprog" id="wProg"></div>
+      <h2>Wires in order</h2>
+      <div class="wires" id="wires"></div>
+      <h2>Tools: strip + crimp per wire size</h2>
+      <p class="note" id="wToolIntro"></p>
+      <table class="wtools" id="wTools"></table>
+      <ul class="tips" id="wToolTips"></ul>
+      <h2>Which terminal (crimp chart)</h2>
+      <div class="tchart" id="tChart"></div>
+      <h2>Rules</h2>
+      <ul class="tips" id="wRules"></ul>
+      <p class="note">Work at your own risk and read <a href="https://github.com/VineethKumar7/solar-one/blob/main/SAFETY.md">Safety</a> first. The manuals of your own parts always win.</p>
+    </section>
+    <!-- EXPAND -->
+    <section class="pane" data-pane="expand" hidden>
+      <p class="lead">An idea, not built: up to four equal boxes, each with its own panel and charger, joined at one hub for a 3000 W inverter.</p>
+      <div class="ctl"><label for="sBoxes">Boxes connected</label><output id="oBoxes"></output><input type="range" id="sBoxes" min="1" max="4" value="1"></div>
+      <div class="stats" id="xStats"></div>
+      <h2>Hub rules</h2>
+      <ul class="tips">
+        <li>Box → hub cables 35 mm², red and black, <strong>all exactly the same length</strong>, SB175 grey plug.</li>
+        <li>125 A MRBF at the box <strong>and</strong> at each hub input. The other boxes back-feed a fault.</li>
+        <li>Class-T 400 A fuse and a 600 A main switch on +. Optional SmartShunt 500 A on −.</li>
+        <li>Hub → inverter 95 mm², at most 1.5 m each.</li>
+        <li>Charge every battery to 100 % before you parallel them.</li>
+        <li>Four is the limit ECO-WORTHY gives for its 12 V 100 Ah batteries. Other makers allow fewer or none.</li>
+      </ul>
+      <p class="note">Only one box exists. The hub was calculated, never tested.</p>
+    </section>
+  </aside>
+</div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="src/data.js"></script>
+<script src="src/wiring.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
