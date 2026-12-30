@@ -8,7 +8,7 @@
 
 A ready-made power station is great until one part fails. This is the other way: a small solar box built from standard parts, so you can replace the one part that broke. It comes with a 3D workshop that shows every wire, and an offline Android app that tells you whether a new panel or battery fits and how to connect it.
 
-The box is real: one is built and in use. The pictures here are the 3D model and the app with demo values.
+The box is real: one is in use, and its last part is on the way. A photo follows when it is finished. The pictures here are the 3D model and the app with demo values.
 
 ## The idea
 
@@ -77,7 +77,7 @@ It is not in the Play Store, so Android warns you about an unknown source. No ac
 
 ## Status
 
-- One box is built and in use with one 405 W panel and one 100 Ah battery.
+- One box is in use with one 405 W panel and one 100 Ah battery. One last part is still on the way.
 - The app runs on a real phone with this box.
 - The fans and the bigger setup with several boxes in the 3D workshop are ideas, not built.
 - **Not yet tried on real hardware:** joining a second battery, a second panel, 24 V, lead batteries and PWM chargers. Those rules come from manuals and calculation, and have automatic tests.
@@ -88,6 +88,6 @@ Everything stays on your phone. Only the optional sun forecast uses the internet
 
 ## Licence
 
-Not chosen yet, so all rights are reserved for now. Parts by others: [third-party notices](THIRD_PARTY_NOTICES.md).
+[GPL-3.0](LICENSE): use it, change it and share it. If you share a changed version, share its source under the same licence. There is no warranty. Parts by others keep their own licences: [third-party notices](THIRD_PARTY_NOTICES.md).
 
 SolarOne is not connected to Victron Energy, ECO-WORTHY or any other maker named here.
