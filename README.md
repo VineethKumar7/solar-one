@@ -49,6 +49,7 @@ If you want something that just works out of the box, buy a power station. If yo
 | I want to... | Read |
 |---|---|
 | build a box like this | [Build guide](docs/build-guide.md) |
+| buy the same parts | [Parts list with links](docs/parts.md) |
 | know which panel or battery fits | [Compatibility rules](docs/compatibility.md) |
 | stay safe | [Safety](SAFETY.md) |
 | build or change the app | [Development](docs/development.md) |

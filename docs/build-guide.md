@@ -6,6 +6,8 @@ This is how the first box is built. Use it as a pattern and adapt it to your par
 
 ## Parts
 
+Every part with its shop link: [parts list](parts.md).
+
 | Part | Used here | What matters when you replace it |
 |---|---|---|
 | Battery | 12.8 V, 100 Ah LiFePO4 (1,280 Wh), 100 A protection, Bluetooth | Same volts. Own protection circuit (BMS) with low-temperature cut-off |
