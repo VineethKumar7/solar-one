@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connection model</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#dce3e8;font:500 12px/1.25 system-ui,sans-serif}
+body.dark{background:#131c1b}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);background:rgba(255,255,255,.93);color:#14211f;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.dark .lb{background:rgba(23,35,34,.93);color:#eaf1ee}
+.lb.new{outline:2px solid #e8871e}
+.lb[hidden]{display:none}
+</style></head><body>
+<canvas id="c" aria-label="3D model of the connections"></canvas><div id="labels"></div>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="connect.js"></script>
+</body></html>

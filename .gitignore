@@ -1,0 +1,14 @@
+# Never in the repo: other people's apps, builds, personal files
+/re/
+/private/
+*.apk
+*.aab
+build.log
+*.jks
+*.keystore
+key.properties
+/shots/
+/app/tool/sync_model.py
+/app/tool/shots/
+/app/assets/private/*
+!/app/assets/private/README.md
